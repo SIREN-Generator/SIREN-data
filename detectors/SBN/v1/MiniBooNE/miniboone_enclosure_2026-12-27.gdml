@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml>
+  <define/>
+  <materials>
+    <isotope N="1" Z="1" name="mb_H1"><atom unit="g/mole" value="1.008"/></isotope>
+    <element name="mb_H"><fraction n="1.0" ref="mb_H1"/></element>
+    <isotope N="12" Z="6" name="mb_C12"><atom unit="g/mole" value="12.0"/></isotope>
+    <element name="mb_C"><fraction n="1.0" ref="mb_C12"/></element>
+    <isotope N="14" Z="7" name="mb_N14"><atom unit="g/mole" value="14.0"/></isotope>
+    <element name="mb_N"><fraction n="1.0" ref="mb_N14"/></element>
+    <isotope N="16" Z="8" name="mb_O16"><atom unit="g/mole" value="16.0"/></isotope>
+    <element name="mb_O"><fraction n="1.0" ref="mb_O16"/></element>
+    <isotope N="23" Z="11" name="mb_Na23"><atom unit="g/mole" value="22.99"/></isotope>
+    <element name="mb_Na"><fraction n="1.0" ref="mb_Na23"/></element>
+    <isotope N="24" Z="12" name="mb_Mg24"><atom unit="g/mole" value="24.0"/></isotope>
+    <element name="mb_Mg"><fraction n="1.0" ref="mb_Mg24"/></element>
+    <isotope N="27" Z="13" name="mb_Al27"><atom unit="g/mole" value="26.98"/></isotope>
+    <element name="mb_Al"><fraction n="1.0" ref="mb_Al27"/></element>
+    <isotope N="28" Z="14" name="mb_Si28"><atom unit="g/mole" value="28.09"/></isotope>
+    <element name="mb_Si"><fraction n="1.0" ref="mb_Si28"/></element>
+    <isotope N="39" Z="19" name="mb_K39"><atom unit="g/mole" value="39.098"/></isotope>
+    <element name="mb_K"><fraction n="1.0" ref="mb_K39"/></element>
+    <isotope N="40" Z="20" name="mb_Ca40"><atom unit="g/mole" value="40.08"/></isotope>
+    <element name="mb_Ca"><fraction n="1.0" ref="mb_Ca40"/></element>
+    <isotope N="52" Z="24" name="mb_Cr52"><atom unit="g/mole" value="51.996"/></isotope>
+    <element name="mb_Cr"><fraction n="1.0" ref="mb_Cr52"/></element>
+    <isotope N="55" Z="25" name="mb_Mn55"><atom unit="g/mole" value="54.938"/></isotope>
+    <element name="mb_Mn"><fraction n="1.0" ref="mb_Mn55"/></element>
+    <isotope N="56" Z="26" name="mb_Fe56"><atom unit="g/mole" value="55.845"/></isotope>
+    <element name="mb_Fe"><fraction n="1.0" ref="mb_Fe56"/></element>
+    <material name="MINERAL_OIL" state="liquid">
+      <D unit="g/cm3" value="0.845"/>
+      <fraction n="0.1437" ref="mb_H"/>
+      <fraction n="0.8563" ref="mb_C"/>
+    </material>
+    <material name="MB_CARBON_STEEL" state="solid">
+      <D unit="g/cm3" value="7.85"/>
+      <fraction n="0.9874" ref="mb_Fe"/>
+      <fraction n="0.0100" ref="mb_Mn"/>
+      <fraction n="0.0026" ref="mb_C"/>
+    </material>
+    <material name="MB_ALUMINIUM" state="solid">
+      <D unit="g/cm3" value="2.68"/>
+      <fraction n="0.9725" ref="mb_Al"/>
+      <fraction n="0.0250" ref="mb_Mg"/>
+      <fraction n="0.0025" ref="mb_Cr"/>
+    </material>
+    <material name="MB_AIR" state="gas">
+      <D unit="g/cm3" value="0.001225"/>
+      <fraction n="0.7562" ref="mb_N"/>
+      <fraction n="0.2438" ref="mb_O"/>
+    </material>
+    <material name="MB_NITROGEN" state="gas">
+      <D unit="g/cm3" value="0.001165"/>
+      <fraction n="1.0" ref="mb_N"/>
+    </material>
+    <material name="MB_CONCRETE" state="solid">
+      <D unit="g/cm3" value="2.40"/>
+      <fraction n="0.52" ref="mb_O"/>
+      <fraction n="0.325" ref="mb_Si"/>
+      <fraction n="0.06" ref="mb_Ca"/>
+      <fraction n="0.015" ref="mb_Na"/>
+      <fraction n="0.04" ref="mb_Fe"/>
+      <fraction n="0.04" ref="mb_Al"/>
+    </material>
+    <material name="MB_DIRT" state="solid">
+      <D unit="g/cm3" value="2.15"/>
+      <fraction n="0.5717" ref="mb_O"/>
+      <fraction n="0.2075" ref="mb_Si"/>
+      <fraction n="0.0700" ref="mb_Ca"/>
+      <fraction n="0.0512" ref="mb_C"/>
+      <fraction n="0.0379" ref="mb_Mg"/>
+      <fraction n="0.0244" ref="mb_Al"/>
+      <fraction n="0.0147" ref="mb_H"/>
+      <fraction n="0.0111" ref="mb_Fe"/>
+      <fraction n="0.0081" ref="mb_K"/>
+      <fraction n="0.0034" ref="mb_Na"/>
+    </material>
+  </materials>
+  <solids>
+    <orb name="mb_tank_sphere" lunit="m" r="6.107353800"/>
+    <tube name="mb_tank_portal" lunit="m" aunit="deg" rmin="0.000000000" rmax="1.229200000" z="1.069785789" startphi="0" deltaphi="360"/>
+    <union name="mb_tank">
+      <first ref="mb_tank_sphere"/><second ref="mb_tank_portal"/>
+      <position unit="m" x="0" y="6.434892894" z="0"/><rotation unit="deg" x="90" y="0" z="0"/>
+    </union>
+    <orb name="mb_veto_oil_sphere" lunit="m" r="6.096000000"/>
+    <tube name="mb_veto_oil_portal" lunit="m" aunit="deg" rmin="0.000000000" rmax="1.219200000" z="0.660000000" startphi="0" deltaphi="360"/>
+    <union name="mb_veto_oil">
+      <first ref="mb_veto_oil_sphere"/><second ref="mb_veto_oil_portal"/>
+      <position unit="m" x="0" y="6.230000000" z="0"/><rotation unit="deg" x="90" y="0" z="0"/>
+    </union>
+    <tube name="mb_portal_gas" lunit="m" aunit="deg" rmin="0.000000000" rmax="1.219200000" z="0.399785789" startphi="0" deltaphi="360"/>
+    <orb name="mb_barrier" lunit="m" r="5.744012500"/>
+    <orb name="mb_main_oil" lunit="m" r="5.742425000"/>
+    <tube name="mb_leg_pipe" lunit="m" aunit="deg" rmin="0.357000000" rmax="0.365000000" z="7.070000000" startphi="0" deltaphi="360"/>
+    <orb name="mb_leg_cut" lunit="m" r="6.107453800"/>
+    <subtraction name="mb_leg_1">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="-2.031599651" y="5.581774167" z="3.535000000"/>
+    </subtraction>
+    <subtraction name="mb_leg_2">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="-5.849758053" y="1.031470175" z="3.535000000"/>
+    </subtraction>
+    <subtraction name="mb_leg_3">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="-3.818158402" y="-4.550303992" z="3.535000000"/>
+    </subtraction>
+    <subtraction name="mb_leg_4">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="2.031599651" y="-5.581774167" z="3.535000000"/>
+    </subtraction>
+    <subtraction name="mb_leg_5">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="5.849758053" y="-1.031470175" z="3.535000000"/>
+    </subtraction>
+    <subtraction name="mb_leg_6">
+      <first ref="mb_leg_pipe"/><second ref="mb_leg_cut"/>
+      <position unit="m" x="3.818158402" y="4.550303992" z="3.535000000"/>
+    </subtraction>
+    <polycone name="mb_enclosure" lunit="m" aunit="deg" startphi="0" deltaphi="360">
+      <zplane z="-8.060000000" rmin="0.000000000" rmax="7.924800000"/>
+      <zplane z="10.006400000" rmin="0.000000000" rmax="7.924800000"/>
+      <zplane z="10.006400000" rmin="0.000000000" rmax="8.250000000"/>
+      <zplane z="10.796400000" rmin="0.000000000" rmax="8.250000000"/>
+    </polycone>
+    <polycone name="mb_hall_air" lunit="m" aunit="deg" startphi="0" deltaphi="360">
+      <zplane z="-7.070000000" rmin="0.000000000" rmax="7.467600000"/>
+      <zplane z="6.036400000" rmin="0.000000000" rmax="7.467600000"/>
+      <zplane z="6.036400000" rmin="0.000000000" rmax="1.500000000"/>
+      <zplane z="6.346400000" rmin="0.000000000" rmax="1.500000000"/>
+      <zplane z="6.346400000" rmin="0.000000000" rmax="7.624800000"/>
+      <zplane z="10.006400000" rmin="0.000000000" rmax="7.624800000"/>
+    </polycone>
+    <box name="mb_corridor_box" lunit="m" x="8.000000000" y="4.860000000" z="4.260400000"/>
+    <box name="mb_corridor_air_box" lunit="m" x="7.680000000" y="4.120000000" z="3.660000000"/>
+    <subtraction name="mb_corridor"><first ref="mb_corridor_box"/><second ref="mb_enclosure"/><position unit="m" x="-11.000000000" y="-0.000000000" z="-8.226200000"/></subtraction>
+    <subtraction name="mb_corridor_air"><first ref="mb_corridor_air_box"/><second ref="mb_enclosure"/><position unit="m" x="-10.840000000" y="-0.000000000" z="-8.176400000"/></subtraction>
+    <box name="mb_pit_walls" lunit="m" x="5.060000000" y="2.500000000" z="2.176000000"/>
+    <box name="mb_pit_footing" lunit="m" x="7.260000000" y="3.760000000" z="0.540000000"/>
+    <box name="mb_pit_air" lunit="m" x="4.560000000" y="2.000000000" z="2.176000000"/>
+    <union name="mb_utility_pit"><first ref="mb_pit_walls"/><second ref="mb_pit_footing"/><position unit="m" x="0.460000000" y="0.000000000" z="-1.358000000"/></union>
+    <polycone name="mb_berm_cone" lunit="m" aunit="deg" startphi="0" deltaphi="360">
+      <zplane z="6.096000000" rmin="0.000000000" rmax="19.668000000"/>
+      <zplane z="12.080000000" rmin="0.000000000" rmax="7.700000000"/>
+    </polycone>
+    <box name="mb_corridor_cut" lunit="m" x="8.000000000" y="4.860000000" z="4.360400000"/>
+    <box name="mb_entrance_cut" lunit="m" x="7.738000000" y="4.860000000" z="6.184000000"/>
+    <union name="mb_berm"><first ref="mb_berm_cone"/><second ref="mb_berm_cone"/><position unit="m" x="-2.298305423" y="1.881141192" z="0.000000000"/></union>
+    <subtraction name="mb_berm_around_enclosure"><first ref="mb_berm"/><second ref="mb_enclosure"/><position unit="m" x="0.000000000" y="0.000000000" z="0.000000000"/></subtraction>
+    <subtraction name="mb_berm_around_corridor"><first ref="mb_berm_around_enclosure"/><second ref="mb_corridor_cut"/><position unit="m" x="-8.512242307" y="6.967189599" z="8.176200000"/><rotation unit="deg" x="0" y="0" z="140.700000000"/></subtraction>
+    <subtraction name="mb_overburden"><first ref="mb_berm_around_corridor"/><second ref="mb_entrance_cut"/><position unit="m" x="-14.601590917" y="11.951263686" z="9.088000000"/><rotation unit="deg" x="0" y="0" z="140.700000000"/></subtraction>
+    <polycone name="mb_ground_block" lunit="m" aunit="deg" startphi="0" deltaphi="360">
+      <zplane z="-13.526700000" rmin="0.000000000" rmax="25.000000000"/>
+      <zplane z="-8.060000000" rmin="0.000000000" rmax="25.000000000"/>
+      <zplane z="-8.060000000" rmin="7.924800000" rmax="25.000000000"/>
+      <zplane z="6.473300000" rmin="7.924800000" rmax="25.000000000"/>
+    </polycone>
+    <subtraction name="mb_ground_around_corridor"><first ref="mb_ground_block"/><second ref="mb_corridor_box"/><position unit="m" x="-8.512242307" y="6.967189599" z="8.226200000"/><rotation unit="deg" x="0" y="0" z="140.700000000"/></subtraction>
+    <subtraction name="mb_ground_around_pit"><first ref="mb_ground_around_corridor"/><second ref="mb_utility_pit"/><position unit="m" x="-9.728044534" y="7.044810114" z="5.008000000"/><rotation unit="deg" x="0" y="0" z="140.700000000"/></subtraction>
+    <subtraction name="mb_ground"><first ref="mb_ground_around_pit"/><second ref="mb_overburden"/><position unit="m" x="0.000000000" y="0.000000000" z="0.000000000"/></subtraction>
+    <box name="mb_world" lunit="m" x="52.000000000" y="29.053400000" z="52.000000000"/>
+  </solids>
+  <structure>
+    <volume name="vol_mb_main_oil"><materialref ref="MINERAL_OIL"/><solidref ref="mb_main_oil"/></volume>
+    <volume name="vol_mb_barrier"><materialref ref="MB_ALUMINIUM"/><solidref ref="mb_barrier"/>
+      <physvol name="pv_mb_main_oil"><volumeref ref="vol_mb_main_oil"/></physvol>
+    </volume>
+    <volume name="vol_mb_veto_oil"><materialref ref="MINERAL_OIL"/><solidref ref="mb_veto_oil"/>
+      <physvol name="pv_mb_barrier"><volumeref ref="vol_mb_barrier"/></physvol>
+    </volume>
+    <volume name="vol_mb_portal_gas"><materialref ref="MB_NITROGEN"/><solidref ref="mb_portal_gas"/></volume>
+    <volume name="vol_mb_tank"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_tank"/>
+      <physvol name="pv_mb_veto_oil"><volumeref ref="vol_mb_veto_oil"/></physvol>
+      <physvol name="pv_mb_portal_gas"><volumeref ref="vol_mb_portal_gas"/>
+        <position unit="m" x="0" y="6.759892894" z="0"/><rotation unit="deg" x="90" y="0" z="0"/>
+      </physvol>
+    </volume>
+    <volume name="vol_mb_leg_1"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_1"/></volume>
+    <volume name="vol_mb_leg_2"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_2"/></volume>
+    <volume name="vol_mb_leg_3"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_3"/></volume>
+    <volume name="vol_mb_leg_4"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_4"/></volume>
+    <volume name="vol_mb_leg_5"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_5"/></volume>
+    <volume name="vol_mb_leg_6"><materialref ref="MB_CARBON_STEEL"/><solidref ref="mb_leg_6"/></volume>
+    <volume name="vol_mb_hall_air"><materialref ref="MB_AIR"/><solidref ref="mb_hall_air"/>
+      <physvol name="pv_mb_leg_1"><volumeref ref="vol_mb_leg_1"/><position unit="m" x="2.031599651" y="-5.581774167" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_leg_2"><volumeref ref="vol_mb_leg_2"/><position unit="m" x="5.849758053" y="-1.031470175" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_leg_3"><volumeref ref="vol_mb_leg_3"/><position unit="m" x="3.818158402" y="4.550303992" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_leg_4"><volumeref ref="vol_mb_leg_4"/><position unit="m" x="-2.031599651" y="5.581774167" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_leg_5"><volumeref ref="vol_mb_leg_5"/><position unit="m" x="-5.849758053" y="1.031470175" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_leg_6"><volumeref ref="vol_mb_leg_6"/><position unit="m" x="-3.818158402" y="-4.550303992" z="-3.535000000"/></physvol>
+      <physvol name="pv_mb_tank"><volumeref ref="vol_mb_tank"/><rotation unit="deg" x="-90" y="0" z="0"/></physvol>
+    </volume>
+    <volume name="vol_mb_enclosure"><materialref ref="MB_CONCRETE"/><solidref ref="mb_enclosure"/>
+      <physvol name="pv_mb_hall_air"><volumeref ref="vol_mb_hall_air"/></physvol>
+    </volume>
+    <volume name="vol_mb_overburden"><materialref ref="MB_DIRT"/><solidref ref="mb_overburden"/></volume>
+    <volume name="vol_mb_ground"><materialref ref="MB_DIRT"/><solidref ref="mb_ground"/></volume>
+    <volume name="vol_mb_corridor_air"><materialref ref="MB_AIR"/><solidref ref="mb_corridor_air"/></volume>
+    <volume name="vol_mb_corridor"><materialref ref="MB_CONCRETE"/><solidref ref="mb_corridor"/>
+      <physvol name="pv_mb_corridor_air"><volumeref ref="vol_mb_corridor_air"/><position unit="m" x="-0.160000000" y="0.000000000" z="-0.049800000"/></physvol>
+    </volume>
+    <volume name="vol_mb_pit_air"><materialref ref="MB_AIR"/><solidref ref="mb_pit_air"/></volume>
+    <volume name="vol_mb_utility_pit"><materialref ref="MB_CONCRETE"/><solidref ref="mb_utility_pit"/>
+      <physvol name="pv_mb_pit_air"><volumeref ref="vol_mb_pit_air"/><position unit="m" x="0.000000000" y="0.000000000" z="0.000000000"/></physvol>
+    </volume>
+    <assembly name="mb_building">
+      <physvol name="pv_mb_overburden"><volumeref ref="vol_mb_overburden"/><rotation unit="deg" x="90" y="0" z="0"/></physvol>
+      <physvol name="pv_mb_enclosure"><volumeref ref="vol_mb_enclosure"/><rotation unit="deg" x="90" y="0" z="0"/></physvol>
+      <physvol name="pv_mb_corridor"><volumeref ref="vol_mb_corridor"/><position unit="m" x="-8.512242307" y="8.226200000" z="-6.967189599"/><rotation unit="deg" x="90" y="0" z="-140.700000000"/></physvol>
+      <physvol name="pv_mb_utility_pit"><volumeref ref="vol_mb_utility_pit"/><position unit="m" x="-9.728044534" y="5.008000000" z="-7.044810114"/><rotation unit="deg" x="90" y="0" z="-140.700000000"/></physvol>
+    </assembly>
+    <volume name="vol_mb_world">
+      <materialref ref="MB_AIR"/>
+      <solidref ref="mb_world"/>
+      <physvol name="pv_mb_ground"><volumeref ref="vol_mb_ground"/><rotation unit="deg" x="90" y="0" z="0"/></physvol>
+      <physvol name="pv_mb_building"><volumeref ref="mb_building"/></physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="vol_mb_world"/>
+  </setup>
+</gdml>
