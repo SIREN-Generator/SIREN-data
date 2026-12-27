@@ -1,6 +1,6 @@
 # MiniBooNE detector geometry
 
-## miniboone_enclosure_2026-12-27.gdml
+## miniboone_enclosure_v1.gdml
 
 Describes the steel tank with mineral oil, optical barrier, access portal and
 legs, the concrete vault, the room above it, the entrance corridor, the utility

@@ -13,7 +13,7 @@ Sources cited in the comments:
 
 import numpy as np
 
-OUTPUT = "miniboone_enclosure_2026-12-27.gdml"
+OUTPUT = "miniboone_enclosure_v1.gdml"
 
 INCH = 0.0254
 FOOT = 0.3048
